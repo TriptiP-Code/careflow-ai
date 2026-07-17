@@ -2,7 +2,7 @@ import { supabase } from './supabase';
 
 export type DbProfile = { id: string; full_name: string; email: string; role: 'Doctor'|'Patient'|'Caregiver'; profile_code: string; hospital_name?: string; clinic_address?: string; specialty?: string };
 export type Doctor = { id: string; full_name: string; profile_code: string; hospital_name?: string; specialty?: string };
-export type RoomData = { room_id: string; patient_name: string; doctor_name: string; caregiver_name: string; relation: string; created_at: string };
+export type RoomData = { room_id: string; patient_name: string; doctor_name: string; caregiver_name: string; relation: string; created_at: string; status?:'Active'|'Closed'; closed_at?:string|null };
 export type CarePlan = { consultation_id:string; diagnosis:string; summary?:string; precautions?:string; follow_up_at?:string|null; doctor_name:string; created_at:string; medicines:{id:string;name:string;dose?:string;instructions?:string;time?:string;taken_today?:boolean}[] };
 export type ConsultationRequest = { request_id:string; patient_name:string; doctor_name:string; request_type:'Emergency'|'Urgent'|'Check-up'; problem_description:string; status:'Pending'|'Accepted'|'Denied'; requested_at:string; booking_date?:string|null; booking_time?:string|null };
 export type DoctorDashboard = { patients_today:number; consultations_this_week:number; consultations_last_week:number; next_patient_name?:string|null; next_request_type?:string|null; next_booking_date?:string|null; next_booking_time?:string|null; schedule:{request_id:string;patient_name:string;request_type:string;booking_date:string;booking_time:string}[] };
@@ -32,3 +32,4 @@ export async function respondToConsultationRequest(requestId:string, decision:'A
 export async function getDoctorDashboard() { const {data,error}=await client().rpc('get_doctor_dashboard'); if(error) throw error; return (data?.[0] || null) as DoctorDashboard|null; }
 export async function getDoctorPatients() { const {data,error}=await client().rpc('get_doctor_patients'); if(error) throw error; return (data || []) as DoctorPatient[]; }
 export async function getMyRoom() { const {data,error}=await client().rpc('get_my_care_rooms'); if(error) throw error; return (data?.[0] || null) as RoomData|null; }
+export async function getMyRooms() { const {data,error}=await client().rpc('get_my_care_rooms'); if(error) throw error; return (data || []) as RoomData[]; }
