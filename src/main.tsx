@@ -94,7 +94,7 @@ function AuthModal({role,loginMode,setLoginMode,close,onLogin}:{role:Role;loginM
 
 function Overview({role, session, onConsult}:{role:Role; session:Session|null; onConsult:()=>void}) {
   if (role === 'Doctor') return <DoctorOverview onConsult={onConsult}/>;
-  if (role === 'Doctor') return <>
+  if (false) return <>
     <div className="top-actions"><div className="today"><Clock3 size={18}/><span>Tuesday, 16 July</span></div><button className="primary" onClick={onConsult}><Plus size={18}/> New consultation</button></div>
     <div className="metrics"><Metric icon={<Users/>} label="Patients today" value="12" note="3 waiting now"/><Metric icon={<ClipboardList/>} label="Consultations" value="08" note="↑ 14% this week"/><Metric icon={<CalendarDays/>} label="Follow-ups" value="05" note="Next at 11:30 AM"/><Metric icon={<Activity/>} label="Care plan adherence" value="89%" note="↑ 4% this month"/></div>
     <div className="grid two-one"><div className="card schedule"><div className="card-head"><div><h2>Today’s schedule</h2><p>Manage your upcoming consultations</p></div><button className="text-button">View calendar <ChevronRight size={16}/></button></div><div className="empty-list"><CalendarDays size={22}/><b>No appointments booked yet</b><span>Patients who select you in CareFlow will appear here.</span></div></div><div className="card insight"><div className="spark"><Sparkles size={20}/></div><h3>AI care insight</h3><p>Care insights will appear once your patients begin sharing consultation updates.</p><button className="dark-button">Review patients <ChevronRight size={16}/></button><div className="dots">•••</div></div></div>
