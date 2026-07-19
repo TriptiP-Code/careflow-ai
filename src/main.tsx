@@ -42,7 +42,7 @@ function App() {
   const portalNav = role === 'Doctor' ? doctorNav : role === 'Patient' ? patientNav : caregiverNav;
   const firstName = session?.name.split(' ')[0] || (role === 'Doctor' ? 'Doctor' : role === 'Patient' ? 'there' : 'there');
   const title = active === 'Overview' ? (role === 'Doctor' ? `Good morning, ${session?.name || 'Doctor'}` : role === 'Patient' ? `Good morning, ${firstName}` : `Hello, ${firstName}`) : active;
-  const subtitle = active === 'Overview' ? (role === 'Doctor' ? "Here’s what’s happening with your patients today." : role === 'Patient' ? 'Your health plan is clear and on track.' : "Stay connected to Priya's care plan.") : 'Everything you need, in one secure place.';
+  const subtitle = active === 'Overview' ? (role === 'Doctor' ? "Here’s what’s happening with your patients today." : role === 'Patient' ? 'Your health plan is clear and on track.' : careRoom?.patient_name ? `Stay connected to ${careRoom.patient_name}'s care plan.` : "Stay connected to your patient's care plan.") : 'Everything you need, in one secure place.';
   const sendChat = () => {
     if (!question.trim()) return;
     const q = question; setChat(c => [...c, {from:'me', text:q}]); setQuestion('');
