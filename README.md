@@ -19,7 +19,7 @@ After a consultation, patients often face several problems:
 
 For elderly patients, this becomes even more difficult when caregivers or children live in another city or country.
 
-## Solution
+## Solution for the problem
 
 CareFlow AI creates one connected care workflow:
 
